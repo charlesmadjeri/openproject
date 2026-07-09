@@ -54,7 +54,8 @@ class EnterpriseToken < ApplicationRecord
     end
 
     def allows_to?(feature)
-      active_tokens.any? { |token| Authorization::EnterpriseService.new(token).call(feature).result }
+      # Enable all enterprise features in community edition (GPLv3 modification)
+      true
     end
 
     def active?
